@@ -1,0 +1,105 @@
+<div class="app-wrapper">
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-content">
+      <div class="logo-area">
+        <div class="logo-icon-wrap">📚</div>
+        <div>
+          <h1 class="app-title">BookVault</h1>
+          <p class="app-subtitle">Personal Library Manager</p>
+        </div>
+      </div>
+      <div class="book-count-badge">
+        <span class="count-number">{{ books.length }}</span>
+        <span class="count-label">Books</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Add / Edit Form -->
+  <section class="form-section">
+    <div class="form-card">
+      <h2 class="form-title">
+        <span class="form-title-icon">{{ editMode ? '✏️' : '➕' }}</span>
+        {{ editMode ? 'Edit Book' : 'Add New Book' }}
+      </h2>
+
+      <div class="form-grid">
+        <div class="field-group">
+          <label class="field-label" for="newBook">Title</label>
+          <input class="field-input" id="newBook" placeholder="Enter book title..." />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="newDesc">Description</label>
+          <input class="field-input" id="newDesc" placeholder="Short description..." />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="newPrice">Price (₱)</label>
+          <input class="field-input" id="newPrice" placeholder="0.00" type="number" min="0" step="0.01" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="newAuthor">
+            Author <span class="new-pill">New</span>
+          </label>
+          <input class="field-input" id="newAuthor" placeholder="Author name..." />
+        </div>
+
+        <div class="field-group full-width">
+          <label class="field-label" for="newGenre">
+            Genre <span class="new-pill">New</span>
+          </label>
+          <input class="field-input" id="newGenre" placeholder="e.g. Fiction, Science, History..." />
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-primary" (click)="editMode ? updateBook() : addBook()">
+          {{ editMode ? '💾 Save Changes' : '➕ Add Book' }}
+        </button>
+        <button class="btn btn-ghost" *ngIf="editMode" (click)="cancelEdit()">
+          ✕ Cancel
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Books List -->
+  <section class="books-section">
+    <div class="books-header">
+      <h2 class="section-title">Library Collection</h2>
+    </div>
+
+    @for (book of books; track book.id) {
+      <div class="book-card" [class.editing]="editingId === book.id">
+        <div class="book-main">
+          <div class="book-top-row">
+            <h3 class="book-title">{{ book.title }}</h3>
+            <span class="genre-tag">{{ book.genre || 'Uncategorized' }}</span>
+          </div>
+          <span class="book-author">by {{ book.author || 'Unknown Author' }}</span>
+          <p class="book-desc">{{ book.desc }}</p>
+        </div>
+
+        <div class="book-side">
+          <span class="book-price">₱{{ book.price }}</span>
+          <div class="book-actions">
+            <button class="btn-icon btn-edit" (click)="startEdit(book)">✏️ Edit</button>
+            <button class="btn-icon btn-delete" (click)="deleteBook(book.id)">🗑 Delete</button>
+          </div>
+        </div>
+      </div>
+    } @empty {
+      <div class="empty-state">
+        <span class="empty-icon">📭</span>
+        <p class="empty-title">No books yet</p>
+        <p class="empty-sub">Add your first book using the form above</p>
+      </div>
+    }
+  </section>
+</div>
+
+<router-outlet />

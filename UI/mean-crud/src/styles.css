@@ -1,0 +1,52 @@
+/* =============================================
+   BookVault — Global Styles (styles.css)
+   Put this in your Angular project root:
+   UI/mean-crud/src/styles.css
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Outfit:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg-base:       #080c14;
+  --bg-card:       rgba(255, 255, 255, 0.04);
+  --bg-card-hover: rgba(255, 255, 255, 0.07);
+  --border:        rgba(255, 255, 255, 0.08);
+  --border-focus:  rgba(0, 224, 255, 0.5);
+  --cyan:          #00e0ff;
+  --cyan-dim:      rgba(0, 224, 255, 0.12);
+  --cyan-glow:     rgba(0, 224, 255, 0.25);
+  --violet:        #7b61ff;
+  --violet-dim:    rgba(123, 97, 255, 0.12);
+  --rose:          #ff4d6d;
+  --rose-dim:      rgba(255, 77, 109, 0.1);
+  --green:         #00e5a0;
+  --text-primary:  #f0f4ff;
+  --text-secondary:#8b95b0;
+  --text-muted:    #4a5270;
+  --radius-lg:     18px;
+  --radius-md:     12px;
+  --radius-sm:     8px;
+  --transition:    0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(0, 224, 255, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 100%, rgba(123, 97, 255, 0.08) 0%, transparent 60%);
+  background-attachment: fixed;
+  font-family: 'Outfit', sans-serif;
+  color: var(--text-primary);
+  min-height: 100vh;
+}
